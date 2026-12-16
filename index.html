@@ -519,36 +519,66 @@
                     </article>
 
                     <!-- Project 3 -->
-                    <article class="project-card spotlight-card reveal-up" data-project="upcoming" style="--stagger: 0.16s">
-                        <div class="project-visual-compact mock-lab" aria-hidden="true">
-                            <div class="lab-lines">
-                                <span>$ git status</span>
-                                <span class="lab-accent">On branch main · building...</span>
+                    <article class="project-card spotlight-card reveal-up" data-project="gatepass" style="--stagger: 0.16s">
+                        <div class="project-visual-compact mock-gatepass" aria-hidden="true">
+                            <div class="gatepass-qr-frame">
+                                <svg class="gatepass-qr-svg" viewBox="0 0 36 36" fill="none">
+                                    <rect x="3" y="3" width="10" height="10" rx="1.5" stroke="#facc15" stroke-width="2" />
+                                    <rect x="6" y="6" width="4" height="4" fill="#fde047" />
+                                    <rect x="23" y="3" width="10" height="10" rx="1.5" stroke="#facc15" stroke-width="2" />
+                                    <rect x="26" y="6" width="4" height="4" fill="#fde047" />
+                                    <rect x="3" y="23" width="10" height="10" rx="1.5" stroke="#facc15" stroke-width="2" />
+                                    <rect x="6" y="26" width="4" height="4" fill="#fde047" />
+                                    <rect x="16" y="4" width="3" height="3" fill="#facc15" />
+                                    <rect x="16" y="10" width="3" height="3" fill="#fde047" />
+                                    <rect x="4" y="16" width="3" height="3" fill="#fde047" />
+                                    <rect x="10" y="16" width="4" height="3" fill="#facc15" />
+                                    <rect x="17" y="16" width="4" height="4" fill="#fde047" />
+                                    <rect x="24" y="16" width="3" height="3" fill="#facc15" />
+                                    <rect x="30" y="16" width="3" height="4" fill="#fde047" />
+                                    <rect x="16" y="23" width="3" height="4" fill="#facc15" />
+                                    <rect x="22" y="22" width="4" height="3" fill="#fde047" />
+                                    <rect x="29" y="23" width="4" height="4" fill="#facc15" />
+                                    <rect x="22" y="29" width="4" height="4" fill="#facc15" />
+                                    <rect x="29" y="30" width="4" height="3" fill="#fde047" />
+                                </svg>
+                                <span class="gatepass-scan-line"></span>
+                            </div>
+
+                            <div class="gatepass-verify-box">
+                                <div class="gatepass-verify-head">
+                                    <span class="gatepass-verify-title">2FA PIN</span>
+                                    <span class="gatepass-verify-badge">● VERIFIED</span>
+                                </div>
+                                <div class="gatepass-pin-digits">
+                                    <span>4</span><span>8</span><span>2</span><span>9</span><span>1</span><span>6</span>
+                                </div>
                             </div>
                         </div>
 
                         <div class="project-body">
                             <div class="project-meta">
                                 <span class="mono-pill">PROJECT 03</span>
-                                <span class="status-badge-dev">IN PROGRESS</span>
+                                <span class="project-year">AWS HACKATHON</span>
                             </div>
-                            <h3>Web &amp; Python Build</h3>
+                            <h3>GatePass 2FA</h3>
                             <p>
-                                My latest project. I am continuously improving my builds and experimenting as I learn new technologies.
+                                Single-entry concert ticketing platform pairing HMAC-signed QR codes with a personal 6-digit PIN to stop ticket cloning on AWS.
                             </p>
                             <ul class="tech-tags">
-                                <li>HTML</li>
-                                <li>CSS</li>
-                                <li>Python</li>
+                                <li>React</li>
+                                <li>Python 3.12</li>
+                                <li>AWS Lambda</li>
+                                <li>DynamoDB</li>
                             </ul>
                             <div class="project-actions">
-                                <a href="https://github.com/rairewant26?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm magnetic-btn">
-                                    <span>Explore Repos</span>
+                                <a href="https://github.com/rairewant26/Gatepass-Concert" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm magnetic-btn">
+                                    <span>View on GitHub</span>
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                         <path d="M7 17L17 7M7 7h10v10"></path>
                                     </svg>
                                 </a>
-                                <button type="button" class="btn btn-ghost btn-sm open-modal-btn" data-project="upcoming">
+                                <button type="button" class="btn btn-ghost btn-sm open-modal-btn" data-project="gatepass">
                                     Details
                                 </button>
                             </div>

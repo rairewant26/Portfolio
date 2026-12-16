@@ -479,18 +479,18 @@
             url: 'https://github.com/rairewant26/WeatherApp',
             linkLabel: 'View WeatherApp on GitHub'
         },
-        upcoming: {
-            tag: 'PROJECT 03 · IN PROGRESS',
-            title: 'Web & Python Build',
-            desc: 'My latest project. I am continuously improving my builds and experimenting with new patterns as I expand my skills in web and Python.',
+        gatepass: {
+            tag: 'PROJECT 03 · AWS HACKATHON @ KIIT',
+            title: 'GatePass 2FA',
+            desc: 'A single-entry concert verification platform built on serverless AWS infrastructure that stops ticket cloning and screenshot sharing using signed QR codes and a personal 6-digit PIN.',
             highlights: [
-                'Combines semantic HTML & modern CSS with Python scripting fundamentals.',
-                'Iterative development workflow tracked with Git and GitHub.',
-                'Focused on clean code structure and practical utility.'
+                'Two-factor gate entry pairing an HMAC-SHA256 signed QR payload with a salted, hashed 6-digit attendee PIN.',
+                'Atomic check-in powered by DynamoDB conditional writes so simultaneous scans across gates cannot double-admit.',
+                'Python 3.12 AWS Lambda & API Gateway backend secured by Amazon Cognito roles and an append-only AuditLog.'
             ],
-            stack: ['HTML', 'CSS', 'Python'],
-            url: 'https://github.com/rairewant26?tab=repositories',
-            linkLabel: 'Browse Repositories on GitHub'
+            stack: ['React', 'Tailwind CSS', 'Python 3.12', 'AWS Lambda', 'DynamoDB', 'Cognito'],
+            url: 'https://github.com/rairewant26/Gatepass-Concert',
+            linkLabel: 'View GatePass 2FA on GitHub'
         }
     };
 
