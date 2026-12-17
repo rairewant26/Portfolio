@@ -532,8 +532,8 @@
 const roles = [
     'Engineering Student & Aspiring Software Developer',
     'Kotlin & Android App Developer',
-    'Web & Python Learner @ KIIT University',
-    'AWS Hackathon Builder · GatePass'
+    'Web Developer & UI/UX Enthusiast',
+    'AI and Machine Learning Explorer',
 ];
 
 if (roleRotator && !prefersReducedMotion) {
