@@ -333,6 +333,15 @@ button {
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+.dot-field {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -2;
+}
+
 .cursor-spotlight {
     position: fixed;
     top: 0;
@@ -2699,6 +2708,15 @@ body.intro-ready .hero-reveal {
     transform: translateY(0);
 }
 
+.reveal-up.is-visible.settled {
+    transition: transform 0.35s var(--ease-out-expo), border-color 0.3s ease, opacity 0.3s ease;
+    transition-delay: 0s;
+}
+
+.skill-card.reveal-up.is-visible.settled:hover {
+    transform: translateY(-4px);
+}
+
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
@@ -2912,4 +2930,149 @@ body.intro-ready .hero-reveal {
     .skill-meter-fill {
         width: var(--level, 65%) !important;
     }
+}
+
+/* ==========================================================================
+   Claymorphism (enabled by data-style="clay" on <html>)
+   ========================================================================== */
+html[data-style="clay"] {
+    --clay-bg: #101d34;
+    --clay-hi: rgba(190, 222, 255, 0.10);
+    --clay-lo: rgba(0, 4, 12, 0.45);
+    --clay-drop: 10px 14px 28px rgba(1, 5, 14, 0.62);
+    --clay-drop-hover: 14px 20px 38px rgba(1, 5, 14, 0.7);
+    --clay-drop-sm: 5px 7px 14px rgba(1, 5, 14, 0.5);
+    --clay-lift: -6px -6px 16px rgba(70, 140, 220, 0.07);
+    --clay-inset: inset 3px 3px 6px var(--clay-hi), inset -5px -5px 12px var(--clay-lo);
+    --clay-inset-sm: inset 2px 2px 4px var(--clay-hi), inset -3px -3px 7px var(--clay-lo);
+    --clay-press: inset 5px 5px 12px var(--clay-lo), inset -4px -4px 10px var(--clay-hi);
+}
+
+html[data-style="clay"][data-theme="light"] {
+    --clay-bg: #eaf1fb;
+    --clay-hi: rgba(255, 255, 255, 0.95);
+    --clay-lo: rgba(29, 78, 216, 0.10);
+    --clay-drop: 12px 16px 30px rgba(15, 39, 74, 0.16);
+    --clay-drop-hover: 16px 22px 40px rgba(15, 39, 74, 0.22);
+    --clay-drop-sm: 6px 8px 16px rgba(15, 39, 74, 0.13);
+    --clay-lift: -8px -8px 20px rgba(255, 255, 255, 0.95);
+}
+
+/* Big puffy cards */
+html[data-style="clay"] .spotlight-card {
+    background: var(--clay-bg);
+    border: 1px solid transparent;
+    border-radius: 28px;
+    box-shadow: var(--clay-drop), var(--clay-lift), var(--clay-inset);
+}
+
+html[data-style="clay"] .spotlight-card:hover {
+    border-color: var(--accent-soft);
+    box-shadow: var(--clay-drop-hover), var(--clay-lift), var(--clay-inset);
+}
+
+/* Smaller nested blocks */
+html[data-style="clay"] .stat-item,
+html[data-style="clay"] .contact-item,
+html[data-style="clay"] .project-back-highlights {
+    background: var(--clay-bg);
+    border: 1px solid transparent;
+    border-radius: 20px;
+    box-shadow: var(--clay-drop-sm), var(--clay-inset-sm);
+}
+
+/* Icon tiles */
+html[data-style="clay"] .skill-icon {
+    background: var(--clay-bg);
+    border: 1px solid transparent;
+    border-radius: 18px;
+    box-shadow: var(--clay-drop-sm), var(--clay-inset-sm);
+}
+
+/* Small pills and tags */
+html[data-style="clay"] .mono-pill,
+html[data-style="clay"] .skill-badge,
+html[data-style="clay"] .bento-tags span,
+html[data-style="clay"] .tech-tags li,
+html[data-style="clay"] .tech-tags-blue li,
+html[data-style="clay"] .project-card:hover .tech-tags-blue li {
+    background: var(--clay-bg);
+    border: 1px solid transparent;
+    color: var(--text-secondary);
+    box-shadow: 3px 4px 8px rgba(1, 5, 14, 0.35), var(--clay-inset-sm);
+}
+
+html[data-theme="light"][data-style="clay"] .mono-pill,
+html[data-theme="light"][data-style="clay"] .skill-badge,
+html[data-theme="light"][data-style="clay"] .bento-tags span,
+html[data-theme="light"][data-style="clay"] .tech-tags li,
+html[data-theme="light"][data-style="clay"] .tech-tags-blue li,
+html[data-theme="light"][data-style="clay"] .project-card:hover .tech-tags-blue li {
+    box-shadow: 3px 4px 8px rgba(15, 39, 74, 0.12), var(--clay-inset-sm);
+}
+
+html[data-style="clay"] .mono-pill.accent,
+html[data-style="clay"] .skill-badge.highlight {
+    color: var(--accent);
+}
+
+/* Buttons */
+html[data-style="clay"] .btn,
+html[data-style="clay"] .nav-cta {
+    border: none;
+    border-radius: 22px;
+}
+
+html[data-style="clay"] .btn-primary,
+html[data-style="clay"] .nav-cta {
+    background: linear-gradient(145deg, var(--accent), var(--accent-deep));
+    box-shadow:
+        8px 10px 22px rgba(2, 132, 199, 0.35),
+        inset 3px 3px 6px rgba(255, 255, 255, 0.45),
+        inset -4px -4px 10px rgba(0, 60, 110, 0.35);
+}
+
+html[data-style="clay"] .btn-primary:hover,
+html[data-style="clay"] .nav-cta:hover {
+    box-shadow:
+        10px 14px 28px rgba(2, 132, 199, 0.45),
+        inset 3px 3px 6px rgba(255, 255, 255, 0.5),
+        inset -4px -4px 10px rgba(0, 60, 110, 0.35);
+}
+
+html[data-style="clay"] .btn-secondary {
+    background: var(--clay-bg);
+    box-shadow: var(--clay-drop-sm), var(--clay-inset-sm);
+}
+
+html[data-style="clay"] .btn:active {
+    box-shadow: var(--clay-press);
+}
+
+html[data-style="clay"] .social-icon-btn {
+    background: var(--clay-bg);
+    border: none;
+    box-shadow: var(--clay-drop-sm), var(--clay-inset-sm);
+}
+
+/* Filter pills: pressed-in track, puffy active pill */
+html[data-style="clay"] .filter-pills {
+    background: var(--clay-bg);
+    border: none;
+    box-shadow: var(--clay-press);
+}
+
+html[data-style="clay"] .filter-indicator {
+    background: linear-gradient(145deg, var(--accent), var(--accent-deep));
+    box-shadow:
+        4px 5px 10px rgba(2, 132, 199, 0.35),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.4),
+        inset -3px -3px 6px rgba(0, 60, 110, 0.3);
+}
+
+/* Skill meters: carved groove */
+html[data-style="clay"] .skill-meter {
+    height: 8px;
+    background: var(--clay-bg);
+    box-shadow: inset 2px 2px 4px var(--clay-lo), inset -2px -2px 4px var(--clay-hi);
 }

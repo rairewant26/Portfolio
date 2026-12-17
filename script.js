@@ -259,6 +259,7 @@
                 entries.forEach((entry) => {
                     if (!entry.isIntersecting) return;
                     entry.target.classList.add('is-visible');
+                    setTimeout(() => entry.target.classList.add('settled'), 1100);
                     observer.unobserve(entry.target);
                 });
             },
@@ -314,19 +315,14 @@
         let rafId = null;
 
         function animatePointer() {
-            spotX += (mouseX - spotX) * 0.11;
-            spotY += (mouseY - spotY) * 0.11;
+    spotX += (mouseX - spotX) * 0.11;
+    spotY += (mouseY - spotY) * 0.11;
+    if (spotlight) spotlight.style.transform = `translate3d(${spotX}px, ${spotY}px, 0) translate(-50%, -50%)`;
 
-            if (spotlight) {
-                spotlight.style.transform = `translate3d(${spotX}px, ${spotY}px, 0) translate(-50%, -50%)`;
-            }
-
-            if (document.visibilityState === 'visible') {
-                rafId = requestAnimationFrame(animatePointer);
-            } else {
-                rafId = null;
-            }
-        }
+    const idle = Math.abs(mouseX - spotX) < 0.1 && Math.abs(mouseY - spotY) < 0.1;
+    
+    rafId = (!idle && document.visibilityState === 'visible') ? requestAnimationFrame(animatePointer) : null;
+}
 
         window.addEventListener(
             'pointermove',
@@ -667,4 +663,65 @@
     }
     updateIstClock();
     window.setInterval(updateIstClock, 15000);
+
+    /* ======================================================================
+       14. Interactive Dot Field
+       ====================================================================== */
+const dotCanvas = document.getElementById('dotField');
+if (dotCanvas) {
+    const ctx = dotCanvas.getContext('2d');
+    const GAP = 32, RADIUS = 170;
+    let w = 0, h = 0, dots = [], raf = null, mx = -9999, my = -9999, color = '#38bdf8';
+
+    const readColor = () => {
+        color = getComputedStyle(root).getPropertyValue('--accent').trim() || color;
+        ctx.fillStyle = color;
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        dotCanvas.width = w * dpr;
+        dotCanvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        dots = [];
+        for (let y = GAP / 2; y < h; y += GAP)
+            for (let x = GAP / 2; x < w; x += GAP) dots.push({ x, y, ox: 0, oy: 0 });
+        readColor();
+        kick();
+    }
+
+    function frame() {
+        ctx.clearRect(0, 0, w, h);
+        let moving = false;
+        for (const d of dots) {
+            const dx = d.x - mx, dy = d.y - my;
+            const dist = Math.hypot(dx, dy);
+            const t = dist < RADIUS ? 1 - dist / RADIUS : 0;
+            const push = t * t * 16;
+            const tx = dist ? (dx / dist) * push : 0;
+            const ty = dist ? (dy / dist) * push : 0;
+            d.ox += (tx - d.ox) * 0.14;
+            d.oy += (ty - d.oy) * 0.14;
+            if (Math.abs(tx - d.ox) > 0.02 || Math.abs(ty - d.oy) > 0.02) moving = true;
+            ctx.globalAlpha = 0.14 + t * 0.7;
+            ctx.beginPath();
+            ctx.arc(d.x + d.ox, d.y + d.oy, 1.1 + t * 1.8, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        raf = moving ? requestAnimationFrame(frame) : null;
+    }
+
+    window.addEventListener('resize', resize, { passive: true });
+    new MutationObserver(() => { readColor(); kick(); })
+        .observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+    if (isFinePointer && !prefersReducedMotion) {
+        window.addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; kick(); }, { passive: true });
+        root.addEventListener('pointerleave', () => { mx = my = -9999; kick(); });
+    }
+    resize();
+}
 })();
