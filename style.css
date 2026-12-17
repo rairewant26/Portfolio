@@ -74,7 +74,7 @@ body {
     line-height: 1.65;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
-    transition: background-color 0.4s var(--ease-out-expo), color 0.4s var(--ease-out-expo);
+    transition: background-color 0.65s var(--ease-out-expo);
 }
 
 img {
@@ -745,7 +745,7 @@ html.vt-switching * {
     z-index: 9998;
     transform: translate(-50%, -50%) scale(0);
     background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(56, 189, 248, 0.08) 55%, transparent 72%);
-    animation: themeAuraExpand 0.65s var(--ease-out-expo) forwards;
+    animation: themeAuraExpand 1.5s var(--ease-out-expo) forwards;
 }
 
 [data-theme="light"] .theme-aura-wave {
@@ -985,6 +985,32 @@ html.vt-switching * {
 .role-rotator.switching {
     opacity: 0;
     transform: translateY(6px);
+}
+
+.role-rotator {
+    min-height: 1.65em;
+}
+
+.role-rotator.type-on::after {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 1em;
+    margin-left: 4px;
+    vertical-align: -0.12em;
+    background: var(--accent);
+    animation: blinkCursor 1s steps(2, start) infinite;
+}
+
+.role-rotator.type-on.typing::after {
+    animation: none;
+    opacity: 1;
+}
+
+@media (max-width: 720px) {
+    .hero-role {
+        min-height: 3.6rem;
+    }
 }
 
 .hero-description {

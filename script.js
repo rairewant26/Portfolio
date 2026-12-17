@@ -76,8 +76,7 @@
         syncThemeToggleState(nextTheme);
     }
 
-    themeToggle?.addEventListener('click', (e) => {
-        const nextTheme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        function switchTheme(nextTheme, e, afterSwap) {
         const toggleRect = themeToggle.getBoundingClientRect();
         const sparkX = e.clientX || toggleRect.left + toggleRect.width / 2;
         const sparkY = e.clientY || toggleRect.top + toggleRect.height / 2;
@@ -87,8 +86,13 @@
         const x = originRect.left + originRect.width / 2;
         const y = originRect.top + originRect.height / 2;
 
-        if (prefersReducedMotion) {
+        const swap = () => {
             applyTheme(nextTheme);
+            if (afterSwap) afterSwap();
+        };
+
+        if (prefersReducedMotion) {
+            swap();
             return;
         }
 
@@ -108,7 +112,7 @@
 
             root.classList.add('vt-switching');
             const transition = document.startViewTransition(() => {
-                applyTheme(nextTheme);
+                swap();
             });
 
             transition.ready
@@ -121,7 +125,7 @@
                             ]
                         },
                         {
-                            duration: 680,
+                            duration: 1750,
                             easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
                             pseudoElement: '::view-transition-new(root)'
                         }
@@ -137,10 +141,85 @@
             void themeToggle.offsetWidth;
             themeToggle.classList.add('is-sliding');
             window.setTimeout(() => themeToggle.classList.remove('is-sliding'), 540);
-            applyTheme(nextTheme);
+            swap();
             spawnThemeAura(x, y);
         }
+    }
+
+    // Plain click still toggles (a drag suppresses the click that follows it)
+    let suppressClick = false;
+    themeToggle?.addEventListener('click', (e) => {
+        if (suppressClick) {
+            suppressClick = false;
+            return;
+        }
+        switchTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light', e);
     });
+
+    // Drag the thumb like a real switch
+    if (themeToggle) {
+        const thumb = themeToggle.querySelector('.theme-thumb');
+        const track = themeToggle.querySelector('.theme-track');
+        let pressed = false, dragging = false, startX = 0, pos = 0;
+
+        const metrics = () => ({
+            left: track.getBoundingClientRect().left,
+            travel: Math.max(1, track.clientWidth - thumb.offsetWidth),
+            half: thumb.offsetWidth / 2
+        });
+
+        const clearInline = () => {
+            thumb.style.removeProperty('transform');
+            thumb.style.removeProperty('transition');
+            themeToggle.classList.remove('is-dragging');
+        };
+
+        themeToggle.addEventListener('pointerdown', (e) => {
+            if (e.button !== undefined && e.button !== 0) return;
+            pressed = true;
+            dragging = false;
+            startX = e.clientX;
+            themeToggle.setPointerCapture?.(e.pointerId);
+        });
+
+        themeToggle.addEventListener('pointermove', (e) => {
+            if (!pressed) return;
+            if (!dragging && Math.abs(e.clientX - startX) < 4) return;
+            dragging = true;
+            themeToggle.classList.add('is-dragging');
+            const m = metrics();
+            pos = Math.min(m.travel, Math.max(0, e.clientX - m.left - m.half));
+            thumb.style.transition = 'none';
+            thumb.style.transform = `translateX(${pos}px)`;
+        });
+
+        themeToggle.addEventListener('pointerup', (e) => {
+            if (!pressed) return;
+            pressed = false;
+            if (!dragging) return; // a plain click: the click handler does the toggle
+            dragging = false;
+            suppressClick = true;
+            setTimeout(() => { suppressClick = false; }, 80);
+
+            const m = metrics();
+            const target = pos > m.travel / 2 ? 'light' : 'dark';
+            const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+            if (target !== current) {
+                switchTheme(target, e, clearInline);
+            } else {
+                clearInline(); // springs back to where it was
+            }
+        });
+
+        themeToggle.addEventListener('pointercancel', () => {
+            pressed = false;
+            if (dragging) {
+                dragging = false;
+                clearInline();
+            }
+        });
+    }
+
 
     /* ======================================================================
        2. Scroll Progress, Header State, Back-to-Top, Timeline Spine
@@ -450,24 +529,60 @@
     });
 
     const roleRotator = document.getElementById('roleRotator');
-    const roles = [
-        'Engineering Student & Aspiring Software Developer',
-        'Kotlin & Android App Developer',
-        'Web & Python Learner @ KIIT University'
-    ];
-    let roleIdx = 0;
+const roles = [
+    'Engineering Student & Aspiring Software Developer',
+    'Kotlin & Android App Developer',
+    'Web & Python Learner @ KIIT University',
+    'AWS Hackathon Builder · GatePass'
+];
 
-    if (roleRotator && !prefersReducedMotion) {
-        setInterval(() => {
-            if (document.visibilityState === 'hidden') return;
-            roleRotator.classList.add('switching');
-            setTimeout(() => {
+if (roleRotator && !prefersReducedMotion) {
+    const TYPE_MS = 55;     // typing speed per letter
+    const DELETE_MS = 28;   // deleting speed per letter
+    const HOLD_MS = 1800;   // pause after a role is fully typed
+    const GAP_MS = 380;     // pause on empty line before next role
+
+    let roleIdx = 0;
+    let text = roles[0];    // matches the text already in your HTML
+    let deleting = true;    // first role stays visible, then gets deleted
+
+    roleRotator.classList.add('type-on');
+
+    function tick() {
+        if (document.visibilityState === 'hidden') {
+            setTimeout(tick, 500);
+            return;
+        }
+        const full = roles[roleIdx];
+
+        if (!deleting) {
+            if (text.length < full.length) {
+                text = full.slice(0, text.length + 1);
+                roleRotator.textContent = text;
+                roleRotator.classList.add('typing');
+                setTimeout(tick, TYPE_MS + Math.random() * 40);
+            } else {
+                roleRotator.classList.remove('typing');
+                deleting = true;
+                setTimeout(tick, HOLD_MS);
+            }
+        } else {
+            if (text.length > 0) {
+                text = text.slice(0, -1);
+                roleRotator.textContent = text;
+                roleRotator.classList.add('typing');
+                setTimeout(tick, DELETE_MS);
+            } else {
+                roleRotator.classList.remove('typing');
+                deleting = false;
                 roleIdx = (roleIdx + 1) % roles.length;
-                roleRotator.classList.remove('switching');
-                scrambleText(roleRotator, roles[roleIdx], 420);
-            }, 240);
-        }, 3800);
+                setTimeout(tick, GAP_MS);
+            }
+        }
     }
+
+    setTimeout(tick, 2800); // let the intro and hero reveal finish first
+}
 
     /* ======================================================================
        9. Category Filters (Skills & Projects) with Staggered Pop-In & Liquid Pill Slider
@@ -664,9 +779,7 @@
     updateIstClock();
     window.setInterval(updateIstClock, 15000);
 
-    /* ======================================================================
-       14. Interactive Dot Field
-       ====================================================================== */
+    /* Interactive Dot Field */
 const dotCanvas = document.getElementById('dotField');
 if (dotCanvas) {
     const ctx = dotCanvas.getContext('2d');
