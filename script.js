@@ -225,7 +225,7 @@
     const portraitStage = document.getElementById('portraitStage');
     const spotlightCards = document.querySelectorAll('.spotlight-card');
     const magneticBtns = document.querySelectorAll('.magnetic-btn');
-    const tiltCards = document.querySelectorAll('.project-card, .bento-card');
+    const tiltCards = document.querySelectorAll('.bento-card');
 
     if (isFinePointer && !prefersReducedMotion) {
         let mouseX = window.innerWidth / 2;
@@ -450,115 +450,44 @@
     });
 
     /* ======================================================================
-       11. Accessible Project Details Modal
+       11. 3D Flip-Over Project Cards
        ====================================================================== */
-    const projectData = {
-        fitpulse: {
-            tag: 'PROJECT 01 · MOBILE APP',
-            title: 'FitPulse',
-            desc: 'An Android application for fitness tracking and health monitoring, designed to help users stay consistent with their daily fitness goals.',
-            highlights: [
-                'Structured activity & health monitoring dashboard built for clarity.',
-                'Native Android experience developed in Kotlin with Android Studio.',
-                'Designed around intuitive daily goal tracking and clean UI patterns.'
-            ],
-            stack: ['Kotlin', 'Android Studio'],
-            url: 'https://github.com/7IRE/Fitness-Tracker',
-            linkLabel: 'View FitPulse on GitHub'
-        },
-        weather: {
-            tag: 'PROJECT 02 · API INTEGRATION',
-            title: 'Real-Time Weather App',
-            desc: 'An application providing real-time weather updates and forecasts for any location using live meteorological API integration.',
-            highlights: [
-                'Fetches real-time weather metrics and forecasts via OpenWeatherMap API.',
-                'Supports location-based weather lookup with clean data presentation.',
-                'Built natively in Kotlin with Android Studio.'
-            ],
-            stack: ['Kotlin', 'Android Studio', 'OpenWeatherMap API'],
-            url: 'https://github.com/rairewant26/WeatherApp',
-            linkLabel: 'View WeatherApp on GitHub'
-        },
-        gatepass: {
-            tag: 'PROJECT 03 · AWS HACKATHON @ KIIT',
-            title: 'GatePass 2FA',
-            desc: 'A single-entry concert verification platform built on serverless AWS infrastructure that stops ticket cloning and screenshot sharing using signed QR codes and a personal 6-digit PIN.',
-            highlights: [
-                'Two-factor gate entry pairing an HMAC-SHA256 signed QR payload with a salted, hashed 6-digit attendee PIN.',
-                'Atomic check-in powered by DynamoDB conditional writes so simultaneous scans across gates cannot double-admit.',
-                'Python 3.12 AWS Lambda & API Gateway backend secured by Amazon Cognito roles and an append-only AuditLog.'
-            ],
-            stack: ['React', 'Tailwind CSS', 'Python 3.12', 'AWS Lambda', 'DynamoDB', 'Cognito'],
-            url: 'https://github.com/rairewant26/Gatepass-Concert',
-            linkLabel: 'View GatePass 2FA on GitHub'
-        }
-    };
+    const projectCards = document.querySelectorAll('.project-card');
 
-    const modal = document.getElementById('projectModal');
-    const modalClose = document.getElementById('modalClose');
-    const modalTag = document.getElementById('modalTag');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalDesc = document.getElementById('modalDesc');
-    const modalHighlights = document.getElementById('modalHighlights');
-    const modalStack = document.getElementById('modalStack');
-    const modalLink = document.getElementById('modalLink');
-    let lastFocusedEl = null;
+    function setCardFlipped(card, flipped) {
+        card.classList.toggle('is-flipped', flipped);
+        const front = card.querySelector('.project-face-front');
+        const back = card.querySelector('.project-face-back');
 
-    function openModal(key) {
-        const data = projectData[key];
-        if (!data || !modal) return;
-        lastFocusedEl = document.activeElement;
+        front?.setAttribute('aria-hidden', String(flipped));
+        back?.setAttribute('aria-hidden', String(!flipped));
 
-        modalTag.textContent = data.tag;
-        modalTitle.textContent = data.title;
-        modalDesc.textContent = data.desc;
-
-        modalHighlights.innerHTML = '';
-        data.highlights.forEach((item) => {
-            const li = document.createElement('li');
-            li.textContent = item;
-            modalHighlights.appendChild(li);
+        front?.querySelectorAll('a, button').forEach((el) => {
+            el.setAttribute('tabindex', flipped ? '-1' : '0');
         });
-
-        modalStack.innerHTML = '';
-        data.stack.forEach((tech) => {
-            const span = document.createElement('span');
-            span.textContent = tech;
-            modalStack.appendChild(span);
+        back?.querySelectorAll('a, button').forEach((el) => {
+            el.setAttribute('tabindex', flipped ? '0' : '-1');
         });
-
-        modalLink.href = data.url;
-        const labelSpan = modalLink.querySelector('span');
-        if (labelSpan) labelSpan.textContent = data.linkLabel;
-
-        modal.classList.add('open');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        modalClose?.focus();
     }
 
-    function closeModal() {
-        if (!modal || !modal.classList.contains('open')) return;
-        modal.classList.remove('open');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        if (lastFocusedEl instanceof HTMLElement) {
-            lastFocusedEl.focus();
-        }
-    }
+    projectCards.forEach((card) => {
+        card.addEventListener('click', (e) => {
+            if (e.target.closest('a, button')) return;
+            setCardFlipped(card, !card.classList.contains('is-flipped'));
+        });
 
-    document.querySelectorAll('.open-modal-btn').forEach((btn) => {
-        btn.addEventListener('click', () => openModal(btn.dataset.project));
-    });
-
-    modalClose?.addEventListener('click', closeModal);
-    modal?.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
+        card.addEventListener('keydown', (e) => {
+            if (e.target !== card) return;
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setCardFlipped(card, !card.classList.contains('is-flipped'));
+            }
+        });
     });
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            closeModal();
+            projectCards.forEach((card) => setCardFlipped(card, false));
             setDrawer(false);
         }
     });
