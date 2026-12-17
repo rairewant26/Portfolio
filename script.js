@@ -47,7 +47,7 @@
     }
 
     /* ======================================================================
-       1. Theme Persistence (Dark / Light)
+       1. Theme Persistence & Aesthetic Radial Switch Transition
        ====================================================================== */
     const root = document.documentElement;
     const themeToggle = document.getElementById('themeToggle');
@@ -56,11 +56,90 @@
         root.setAttribute('data-theme', savedTheme);
     }
 
-    themeToggle?.addEventListener('click', (e) => {
-        const nextTheme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    function syncThemeToggleState(theme) {
+        themeToggle?.setAttribute('aria-checked', String(theme === 'light'));
+    }
+    syncThemeToggleState(root.getAttribute('data-theme') || 'dark');
+
+    function spawnThemeAura(x, y) {
+        const wave = document.createElement('span');
+        wave.className = 'theme-aura-wave';
+        wave.style.setProperty('--tx', `${x}px`);
+        wave.style.setProperty('--ty', `${y}px`);
+        document.body.appendChild(wave);
+        wave.addEventListener('animationend', () => wave.remove(), { once: true });
+    }
+
+    function applyTheme(nextTheme) {
         root.setAttribute('data-theme', nextTheme);
         localStorage.setItem('portfolio-theme', nextTheme);
-        spawnSparks(e.clientX, e.clientY);
+        syncThemeToggleState(nextTheme);
+    }
+
+    themeToggle?.addEventListener('click', (e) => {
+        const nextTheme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        const toggleRect = themeToggle.getBoundingClientRect();
+        const sparkX = e.clientX || toggleRect.left + toggleRect.width / 2;
+        const sparkY = e.clientY || toggleRect.top + toggleRect.height / 2;
+
+        const portraitTarget = document.querySelector('#portraitStage .portrait-frame') || document.getElementById('portraitStage');
+        const originRect = portraitTarget ? portraitTarget.getBoundingClientRect() : toggleRect;
+        const x = originRect.left + originRect.width / 2;
+        const y = originRect.top + originRect.height / 2;
+
+        if (prefersReducedMotion) {
+            applyTheme(nextTheme);
+            return;
+        }
+
+        spawnSparks(sparkX, sparkY);
+
+        if (typeof document.startViewTransition === 'function') {
+            const startRadius =
+                originRect.bottom < 0
+                    ? Math.max(0, -originRect.bottom)
+                    : originRect.top > window.innerHeight
+                      ? Math.max(0, originRect.top - window.innerHeight)
+                      : 0;
+            const endRadius = Math.hypot(
+                Math.max(x, window.innerWidth - x),
+                Math.max(y, window.innerHeight - y)
+            );
+
+            root.classList.add('vt-switching');
+            const transition = document.startViewTransition(() => {
+                applyTheme(nextTheme);
+            });
+
+            transition.ready
+                .then(() => {
+                    document.documentElement.animate(
+                        {
+                            clipPath: [
+                                `circle(${startRadius}px at ${x}px ${y}px)`,
+                                `circle(${endRadius}px at ${x}px ${y}px)`
+                            ]
+                        },
+                        {
+                            duration: 680,
+                            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                            pseudoElement: '::view-transition-new(root)'
+                        }
+                    );
+                })
+                .catch(() => {});
+
+            transition.finished.finally(() => {
+                root.classList.remove('vt-switching');
+            });
+        } else {
+            themeToggle.classList.remove('is-sliding');
+            void themeToggle.offsetWidth;
+            themeToggle.classList.add('is-sliding');
+            window.setTimeout(() => themeToggle.classList.remove('is-sliding'), 540);
+            applyTheme(nextTheme);
+            spawnThemeAura(x, y);
+        }
     });
 
     /* ======================================================================
@@ -395,35 +474,81 @@
     }
 
     /* ======================================================================
-       9. Skills Category Filter with Staggered Pop-In
+       9. Category Filters (Skills & Projects) with Staggered Pop-In & Liquid Pill Slider
        ====================================================================== */
-    const filterPills = document.querySelectorAll('.filter-pill');
-    const skillCards = document.querySelectorAll('.skill-card');
+    function initFilterGroup(pillsWrap, cards) {
+        if (!pillsWrap || !cards.length) return;
+        const indicator = pillsWrap.querySelector('.filter-indicator');
+        const pills = pillsWrap.querySelectorAll('.filter-pill');
+        let slideTimer = null;
 
-    filterPills.forEach((pill) => {
-        pill.addEventListener('click', () => {
-            const filter = pill.dataset.filter;
-            filterPills.forEach((p) => {
-                const active = p === pill;
-                p.classList.toggle('active', active);
-                p.setAttribute('aria-selected', String(active));
-            });
+        function moveIndicator(targetPill, animate = true) {
+            if (!indicator || !targetPill) return;
+            if (!animate) {
+                indicator.style.transition = 'none';
+            }
+            indicator.style.width = `${targetPill.offsetWidth}px`;
+            indicator.style.height = `${targetPill.offsetHeight}px`;
+            indicator.style.transform = `translate3d(${targetPill.offsetLeft}px, ${targetPill.offsetTop}px, 0)`;
+            indicator.style.opacity = '1';
+            if (!animate) {
+                void indicator.offsetWidth;
+                indicator.style.transition = '';
+            }
+        }
 
-            let visibleIndex = 0;
-            skillCards.forEach((card) => {
-                const matches = filter === 'all' || card.dataset.category === filter;
-                card.classList.toggle('is-hidden', !matches);
-                card.classList.remove('filter-enter');
-                if (matches) {
-                    card.classList.add('is-visible');
-                    void card.offsetWidth;
-                    card.style.animationDelay = `${visibleIndex * 55}ms`;
-                    card.classList.add('filter-enter');
-                    visibleIndex++;
+        function syncIndicator() {
+            const activePill = pillsWrap.querySelector('.filter-pill.active');
+            if (activePill) moveIndicator(activePill, false);
+        }
+
+        window.addEventListener('resize', syncIndicator, { passive: true });
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(syncIndicator);
+        }
+        syncIndicator();
+
+        pills.forEach((pill) => {
+            pill.addEventListener('click', () => {
+                const wasActive = pill.classList.contains('active');
+                const filter = pill.dataset.filter;
+                pills.forEach((p) => {
+                    const active = p === pill;
+                    p.classList.toggle('active', active);
+                    p.setAttribute('aria-selected', String(active));
+                });
+
+                if (indicator && !wasActive && !prefersReducedMotion) {
+                    indicator.classList.remove('is-sliding');
+                    void indicator.offsetWidth;
+                    indicator.classList.add('is-sliding');
+                    clearTimeout(slideTimer);
+                    slideTimer = window.setTimeout(() => {
+                        indicator.classList.remove('is-sliding');
+                    }, 560);
                 }
+                moveIndicator(pill, !prefersReducedMotion);
+
+                let visibleIndex = 0;
+                cards.forEach((card) => {
+                    const categories = (card.dataset.category || '').split(/\s+/);
+                    const matches = filter === 'all' || categories.includes(filter);
+                    card.classList.toggle('is-hidden', !matches);
+                    card.classList.remove('filter-enter');
+                    if (matches) {
+                        card.classList.add('is-visible');
+                        void card.offsetWidth;
+                        card.style.animationDelay = `${visibleIndex * 55}ms`;
+                        card.classList.add('filter-enter');
+                        visibleIndex++;
+                    }
+                });
             });
         });
-    });
+    }
+
+    initFilterGroup(document.getElementById('filterPills'), document.querySelectorAll('.skill-card'));
+    initFilterGroup(document.getElementById('projectFilterPills'), document.querySelectorAll('.project-card'));
 
     /* ======================================================================
        10. Mobile Navigation Drawer

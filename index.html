@@ -79,15 +79,27 @@
                     type="button"
                     class="theme-toggle"
                     id="themeToggle"
+                    role="switch"
+                    aria-checked="false"
                     aria-label="Toggle color theme"
                     title="Switch light/dark theme">
-                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-                    </svg>
-                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
+                    <span class="theme-track" aria-hidden="true">
+                        <span class="theme-stars">
+                            <span></span><span></span><span></span>
+                        </span>
+                        <span class="theme-clouds">
+                            <span></span><span></span>
+                        </span>
+                        <span class="theme-thumb">
+                            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                            </svg>
+                            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                            </svg>
+                        </span>
+                    </span>
                 </button>
 
                 <a href="#contact" class="nav-cta magnetic-btn">
@@ -291,7 +303,7 @@
                             <pre class="terminal-code"><code>{
   <span class="k">"university"</span>: <span class="s">"KIIT University"</span>,
   <span class="k">"degree"</span>: <span class="s">"B.Tech (2025 - Present)"</span>,
-  <span class="k">"building"</span>: [<span class="s">"Android"</span>, <span class="s">"Web"</span>, <span class="s">"Python"</span>],
+  <span class="k">"building"</span>: [<span class="s">"Android"</span>, <span class="s">"Web"</span>, <span class="s">"Machine Learning"</span>],
   <span class="k">"status"</span>: <span class="s">"Open to learn &amp; collaborate"</span>
 }<span class="terminal-cursor" aria-hidden="true"></span></code></pre>
                         </article>
@@ -308,7 +320,8 @@
                         <span class="section-index">02 // TOOLKIT</span>
                         <h2 class="section-title">My Skills</h2>
                     </div>
-                    <div class="filter-pills" role="tablist" aria-label="Filter skills by category">
+                    <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter skills by category">
+                        <span class="filter-indicator" id="filterIndicator" aria-hidden="true"></span>
                         <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All</button>
                         <button type="button" class="filter-pill" data-filter="mobile" role="tab" aria-selected="false">Mobile</button>
                         <button type="button" class="filter-pill" data-filter="web" role="tab" aria-selected="false">Web</button>
@@ -425,15 +438,24 @@
         <!-- Projects Section (Asymmetric Showcase) -->
         <section id="projects" class="section">
             <div class="container">
-                <div class="section-header reveal-up">
-                    <span class="section-index">03 // SELECTED WORK</span>
-                    <h2 class="section-title">My Projects</h2>
-                    <p class="section-subtitle">Practical builds exploring mobile apps, live APIs, and web fundamentals.</p>
+                <div class="section-header-split reveal-up">
+                    <div>
+                        <span class="section-index">03 // SELECTED WORK</span>
+                        <h2 class="section-title">My Projects</h2>
+                        <p class="section-subtitle">Practical builds exploring mobile apps, live APIs, and web fundamentals.</p>
+                    </div>
+                    <div class="filter-pills" id="projectFilterPills" role="tablist" aria-label="Filter projects by category">
+                        <span class="filter-indicator" aria-hidden="true"></span>
+                        <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All</button>
+                        <button type="button" class="filter-pill" data-filter="mobile" role="tab" aria-selected="false">Mobile</button>
+                        <button type="button" class="filter-pill" data-filter="web" role="tab" aria-selected="false">Web &amp; Cloud</button>
+                        <button type="button" class="filter-pill" data-filter="api" role="tab" aria-selected="false">APIs</button>
+                    </div>
                 </div>
 
                 <div class="projects-bento">
                     <!-- Project 1 -->
-                    <article class="project-card reveal-up" data-project="fitpulse" tabindex="0">
+                    <article class="project-card reveal-up" data-project="fitpulse" data-category="mobile" tabindex="0">
                         <div class="project-flip-inner">
                             <div class="project-face project-face-front spotlight-card" aria-hidden="false">
                                 <div class="project-visual-compact mock-fitness" aria-hidden="true">
@@ -464,7 +486,7 @@
                                         An app for fitness tracking and health monitoring, designed to help users stay on top of their fitness goals with clean daily tracking.
                                     </p>
                                     <div class="project-actions project-actions-front">
-                                        <span class="flip-hint">Click to flip-over</span>
+                                        <span class="flip-hint">Flip Over</span>
                                     </div>
                                 </div>
                             </div>
@@ -472,7 +494,7 @@
                             <div class="project-face project-face-back spotlight-card" aria-hidden="true">
                                 <div class="project-back-head">
                                     <span class="mono-pill">PROJECT 01 · MOBILE APP</span>
-                                    <span class="flip-hint">Click to flip back</span>
+                                    <span class="flip-hint">Flip Over</span>
                                 </div>
                                 <h3>FitPulse</h3>
                                 <p class="project-back-desc">
@@ -501,7 +523,7 @@
                     </article>
 
                     <!-- Project 2 -->
-                    <article class="project-card reveal-up" data-project="weather" style="--stagger: 0.08s" tabindex="0">
+                    <article class="project-card reveal-up" data-project="weather" data-category="mobile api" style="--stagger: 0.08s" tabindex="0">
                         <div class="project-flip-inner">
                             <div class="project-face project-face-front spotlight-card" aria-hidden="false">
                                 <div class="project-visual-compact mock-weather" aria-hidden="true">
@@ -527,7 +549,7 @@
                                         Provides real-time weather updates and forecasts for any location using live meteorological API data.
                                     </p>
                                     <div class="project-actions project-actions-front">
-                                        <span class="flip-hint">Click to flip-over</span>
+                                        <span class="flip-hint">Flip Over</span>
                                     </div>
                                 </div>
                             </div>
@@ -535,7 +557,7 @@
                             <div class="project-face project-face-back spotlight-card" aria-hidden="true">
                                 <div class="project-back-head">
                                     <span class="mono-pill">PROJECT 02 · API INTEGRATION</span>
-                                    <span class="flip-hint">Click to flip back</span>
+                                    <span class="flip-hint">Flip Over</span>
                                 </div>
                                 <h3>Real-Time Weather App</h3>
                                 <p class="project-back-desc">
@@ -564,7 +586,7 @@
                     </article>
 
                     <!-- Project 3 -->
-                    <article class="project-card reveal-up" data-project="gatepass" style="--stagger: 0.16s" tabindex="0">
+                    <article class="project-card reveal-up" data-project="gatepass" data-category="web api" style="--stagger: 0.16s" tabindex="0">
                         <div class="project-flip-inner">
                             <div class="project-face project-face-front spotlight-card" aria-hidden="false">
                                 <div class="project-visual-compact mock-gatepass" aria-hidden="true">
@@ -621,7 +643,7 @@
                                         Single-entry concert ticketing platform pairing HMAC-signed QR codes with a personal 6-digit PIN to stop ticket cloning on AWS.
                                     </p>
                                     <div class="project-actions project-actions-front">
-                                        <span class="flip-hint">Click to flip-over</span>
+                                        <span class="flip-hint">Flip Over</span>
                                     </div>
                                 </div>
                             </div>
@@ -629,7 +651,7 @@
                             <div class="project-face project-face-back spotlight-card" aria-hidden="true">
                                 <div class="project-back-head">
                                     <span class="mono-pill">PROJECT 03 · AWS HACKATHON @ KIIT</span>
-                                    <span class="flip-hint">Click to flip back</span>
+                                    <span class="flip-hint">Flip Over</span>
                                 </div>
                                 <h3>GatePass 2FA</h3>
                                 <p class="project-back-desc">
