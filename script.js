@@ -275,41 +275,137 @@
     });
 
     /* ======================================================================
-       3. Active Section Scroll-Spy & Sliding Nav Pill Indicator
+       3. Active Section Scroll-Spy, Solid Active Pill & Hover Ghost Follower
        ====================================================================== */
     const navLinksWrap = document.getElementById('navLinks');
     const navIndicator = document.getElementById('navIndicator');
+    const navGhost = document.getElementById('navGhost');
     const navLinks = document.querySelectorAll('.nav-link');
     const sections = document.querySelectorAll('main section[id]');
 
-    function moveNavIndicator(targetLink) {
+    let navScrollLock = false;
+    let navLockTimer = null;
+    let navRectState = null;
+    let navAnim = null;
+
+    function positionNavPill(el, targetLink, visible) {
+        if (!el || !navLinksWrap || !targetLink) return;
+        const wrapRect = navLinksWrap.getBoundingClientRect();
+        const linkRect = targetLink.getBoundingClientRect();
+        if (linkRect.width === 0) return;
+        el.style.transform = `translate3d(${linkRect.left - wrapRect.left}px, -50%, 0)`;
+        el.style.width = `${linkRect.width}px`;
+        el.style.opacity = visible ? '1' : '0';
+    }
+
+    function moveNavIndicator(targetLink, animate = true) {
         if (!navIndicator || !navLinksWrap || !targetLink) return;
         const wrapRect = navLinksWrap.getBoundingClientRect();
         const linkRect = targetLink.getBoundingClientRect();
         if (linkRect.width === 0) return;
-        navIndicator.style.left = `${linkRect.left - wrapRect.left}px`;
-        navIndicator.style.width = `${linkRect.width}px`;
+
+        const toX = linkRect.left - wrapRect.left;
+        const toW = linkRect.width;
+
+        if (!animate || !navRectState || prefersReducedMotion) {
+            navAnim?.cancel();
+            navIndicator.style.transform = `translate3d(${toX}px, -50%, 0)`;
+            navIndicator.style.width = `${toW}px`;
+            navIndicator.style.opacity = '1';
+            navRectState = { x: toX, w: toW };
+            return;
+        }
+
+        const { x: fromX, w: fromW } = navRectState;
+        if (Math.abs(toX - fromX) < 1 && Math.abs(toW - fromW) < 1) return;
+
+        navAnim?.cancel();
+
+        const goingRight = toX >= fromX;
+        const midX = goingRight
+            ? fromX + (toX - fromX) * 0.12
+            : fromX + (toX - fromX) * 0.94;
+        const midRight = goingRight
+            ? fromX + fromW + ((toX + toW) - (fromX + fromW)) * 0.94
+            : fromX + fromW + ((toX + toW) - (fromX + fromW)) * 0.12;
+        const midW = Math.max(toW, midRight - midX);
+
+        navIndicator.style.transform = `translate3d(${toX}px, -50%, 0)`;
+        navIndicator.style.width = `${toW}px`;
         navIndicator.style.opacity = '1';
+        navRectState = { x: toX, w: toW };
+
+        navAnim = navIndicator.animate(
+            [
+                { transform: `translate3d(${fromX}px, -50%, 0)`, width: `${fromW}px`, offset: 0 },
+                { transform: `translate3d(${midX}px, -50%, 0)`, width: `${midW}px`, offset: 0.45 },
+                { transform: `translate3d(${toX}px, -50%, 0)`, width: `${toW}px`, offset: 1 }
+            ],
+            {
+                duration: 640,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+            }
+        );
     }
 
-    function syncActiveIndicator() {
+    function syncActiveIndicator(animate = true) {
         const activeLink = document.querySelector('.nav-link.active');
-        if (activeLink) moveNavIndicator(activeLink);
+        if (!activeLink) return;
+        moveNavIndicator(activeLink, animate);
+        if (navGhost && navGhost.style.opacity !== '1') {
+            positionNavPill(navGhost, activeLink, false);
+        }
     }
+
+    function hideNavGhost() {
+        if (!navGhost) return;
+        navGhost.style.opacity = '0';
+    }
+
+    function releaseNavScrollLock() {
+        navScrollLock = false;
+        clearTimeout(navLockTimer);
+    }
+
+    window.addEventListener('scrollend', releaseNavScrollLock, { passive: true });
 
     navLinks.forEach((link) => {
-        link.addEventListener('mouseenter', () => moveNavIndicator(link));
+        link.addEventListener('mouseenter', () => {
+            if (link.classList.contains('active')) {
+                hideNavGhost();
+            } else {
+                positionNavPill(navGhost, link, true);
+            }
+        });
+        link.addEventListener('focus', () => {
+            if (!link.classList.contains('active')) {
+                positionNavPill(navGhost, link, true);
+            }
+        });
         link.addEventListener('click', () => {
+            navScrollLock = true;
+            clearTimeout(navLockTimer);
+            navLockTimer = window.setTimeout(releaseNavScrollLock, 900);
+
             navLinks.forEach((l) => l.classList.toggle('active', l === link));
-            moveNavIndicator(link);
+            moveNavIndicator(link, true);
+            hideNavGhost();
         });
     });
 
-    navLinksWrap?.addEventListener('mouseleave', syncActiveIndicator);
-    window.addEventListener('resize', syncActiveIndicator);
+    navLinksWrap?.addEventListener('mouseleave', () => {
+        hideNavGhost();
+        const activeLink = document.querySelector('.nav-link.active');
+        if (activeLink) positionNavPill(navGhost, activeLink, false);
+    });
+    window.addEventListener('resize', () => syncActiveIndicator(false));
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => syncActiveIndicator(false));
+    }
 
     const sectionObserver = new IntersectionObserver(
         (entries) => {
+            if (navScrollLock) return;
             entries.forEach((entry) => {
                 if (!entry.isIntersecting) return;
                 const id = entry.target.getAttribute('id');

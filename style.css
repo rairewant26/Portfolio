@@ -438,24 +438,44 @@ body.pointer-active .cursor-spotlight {
     gap: 4px;
 }
 
+.nav-ghost,
 .nav-indicator {
     position: absolute;
     top: 50%;
     left: 0;
     height: 34px;
     border-radius: 999px;
+    transform: translate3d(0, -50%, 0);
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, width, opacity;
+}
+
+.nav-ghost {
+    z-index: 0;
     background: var(--accent-soft);
     border: 1px solid var(--border-hover);
-    transform: translateY(-50%);
-    transition: left 0.38s var(--ease-spring), width 0.38s var(--ease-spring), opacity 0.25s ease;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0;
+    backdrop-filter: blur(8px);
+    transition:
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease;
+}
+
+.nav-indicator {
+    z-index: 1;
+    background: var(--accent);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.34);
+    transition: opacity 0.25s ease;
+}
+
+[data-theme="light"] .nav-indicator {
+    box-shadow: 0 4px 14px rgba(29, 78, 216, 0.26);
 }
 
 .nav-link {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     padding: 7px 14px;
     font-size: 0.875rem;
     font-weight: 500;
@@ -464,21 +484,14 @@ body.pointer-active .cursor-spotlight {
     transition: color 0.25s ease;
 }
 
-.nav-link:hover,
-.nav-link.active {
+.nav-link:hover {
     color: var(--text-primary);
 }
 
-.nav-link.active::after {
-    content: "";
-    position: absolute;
-    bottom: 3px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--accent);
+.nav-link.active,
+.nav-link.active:hover {
+    color: var(--accent-ink);
+    font-weight: 600;
 }
 
 .nav-actions {
@@ -1645,25 +1658,22 @@ body.intro-ready .hero-reveal {
     pointer-events: none;
     opacity: 0;
     transition:
-        transform 0.54s cubic-bezier(0.32, 1.38, 0.64, 1),
-        width 0.54s cubic-bezier(0.32, 1.38, 0.64, 1),
-        height 0.54s cubic-bezier(0.32, 1.38, 0.64, 1),
+        transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.44s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.25s ease;
 }
 
 .filter-indicator.is-sliding {
-    animation: filterPillStretch 0.54s cubic-bezier(0.32, 1.38, 0.64, 1);
+    animation: filterPillStretch 0.44s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes filterPillStretch {
     0% {
         scale: 1 1;
     }
-    28% {
-        scale: 1.16 0.9;
-    }
-    72% {
-        scale: 0.96 1.03;
+    38% {
+        scale: 1.12 0.92;
     }
     100% {
         scale: 1 1;
