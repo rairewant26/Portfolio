@@ -76,15 +76,13 @@
         syncThemeToggleState(nextTheme);
     }
 
-        function switchTheme(nextTheme, e, afterSwap) {
-        const toggleRect = themeToggle.getBoundingClientRect();
-        const sparkX = e.clientX || toggleRect.left + toggleRect.width / 2;
-        const sparkY = e.clientY || toggleRect.top + toggleRect.height / 2;
-
-        const portraitTarget = document.querySelector('#portraitStage .portrait-frame') || document.getElementById('portraitStage');
-        const originRect = portraitTarget ? portraitTarget.getBoundingClientRect() : toggleRect;
+    function switchTheme(nextTheme, e, afterSwap) {
+        const thumbEl = themeToggle.querySelector('.theme-thumb');
+        const originRect = (thumbEl || themeToggle).getBoundingClientRect();
         const x = originRect.left + originRect.width / 2;
         const y = originRect.top + originRect.height / 2;
+        const sparkX = e.clientX || x;
+        const sparkY = e.clientY || y;
 
         const swap = () => {
             applyTheme(nextTheme);
@@ -99,12 +97,6 @@
         spawnSparks(sparkX, sparkY);
 
         if (typeof document.startViewTransition === 'function') {
-            const startRadius =
-                originRect.bottom < 0
-                    ? Math.max(0, -originRect.bottom)
-                    : originRect.top > window.innerHeight
-                      ? Math.max(0, originRect.top - window.innerHeight)
-                      : 0;
             const endRadius = Math.hypot(
                 Math.max(x, window.innerWidth - x),
                 Math.max(y, window.innerHeight - y)
@@ -120,12 +112,12 @@
                     document.documentElement.animate(
                         {
                             clipPath: [
-                                `circle(${startRadius}px at ${x}px ${y}px)`,
+                                `circle(0px at ${x}px ${y}px)`,
                                 `circle(${endRadius}px at ${x}px ${y}px)`
                             ]
                         },
                         {
-                            duration: 1750,
+                            duration: 2350,
                             easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
                             pseudoElement: '::view-transition-new(root)'
                         }
@@ -156,21 +148,20 @@
         switchTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light', e);
     });
 
-    // Drag the thumb like a real switch
+    // Drag the thumb like a real switch (weighted pull)
     if (themeToggle) {
         const thumb = themeToggle.querySelector('.theme-thumb');
         const track = themeToggle.querySelector('.theme-track');
-        let pressed = false, dragging = false, startX = 0, pos = 0;
+        let pressed = false, dragging = false, startX = 0, startPos = 0, pos = 0;
 
         const metrics = () => ({
-            left: track.getBoundingClientRect().left,
-            travel: Math.max(1, track.clientWidth - thumb.offsetWidth),
-            half: thumb.offsetWidth / 2
+            travel: Math.max(1, track.clientWidth - thumb.offsetWidth)
         });
 
         const clearInline = () => {
             thumb.style.removeProperty('transform');
             thumb.style.removeProperty('transition');
+            themeToggle.style.removeProperty('--drag-p');
             themeToggle.classList.remove('is-dragging');
         };
 
@@ -179,16 +170,21 @@
             pressed = true;
             dragging = false;
             startX = e.clientX;
+            const m = metrics();
+            startPos = root.getAttribute('data-theme') === 'light' ? m.travel : 0;
+            pos = startPos;
             themeToggle.setPointerCapture?.(e.pointerId);
         });
 
         themeToggle.addEventListener('pointermove', (e) => {
             if (!pressed) return;
-            if (!dragging && Math.abs(e.clientX - startX) < 4) return;
+            if (!dragging && Math.abs(e.clientX - startX) < 10) return;
             dragging = true;
             themeToggle.classList.add('is-dragging');
             const m = metrics();
-            pos = Math.min(m.travel, Math.max(0, e.clientX - m.left - m.half));
+            const delta = (e.clientX - startX) * 0.42;
+            pos = Math.min(m.travel, Math.max(0, startPos + delta));
+            themeToggle.style.setProperty('--drag-p', (pos / m.travel).toFixed(4));
             thumb.style.transition = 'none';
             thumb.style.transform = `translateX(${pos}px)`;
         });
@@ -202,8 +198,17 @@
             setTimeout(() => { suppressClick = false; }, 80);
 
             const m = metrics();
-            const target = pos > m.travel / 2 ? 'light' : 'dark';
+            const progress = pos / m.travel;
             const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+            const target =
+                current === 'dark'
+                    ? progress > 0.85
+                        ? 'light'
+                        : 'dark'
+                    : progress < 0.15
+                      ? 'dark'
+                      : 'light';
+
             if (target !== current) {
                 switchTheme(target, e, clearInline);
             } else {

@@ -536,44 +536,71 @@ body.pointer-active .cursor-spotlight {
     overflow: hidden;
 }
 
+.theme-track::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+        radial-gradient(circle at 80% 35%, rgba(254, 240, 138, 0.45), transparent 55%),
+        linear-gradient(135deg, #7dd3fc 0%, #bae6fd 50%, #e0f2fe 100%);
+    opacity: 0;
+    transition: opacity 0.45s var(--ease-out-expo);
+    pointer-events: none;
+    z-index: 0;
+}
+
+[data-theme="light"] .theme-track::before {
+    opacity: 1;
+}
+
 /* Twinkling Stars (Dark Mode) */
 .theme-stars {
     position: absolute;
     inset: 0;
     pointer-events: none;
+    background: radial-gradient(circle at 75% 50%, rgba(56, 189, 248, 0.18), transparent 65%);
     transition: opacity 0.35s ease, transform 0.45s var(--ease-out-expo);
 }
 
 .theme-stars span {
     position: absolute;
     border-radius: 50%;
-    background: #bae6fd;
-    box-shadow: 0 0 6px rgba(186, 230, 253, 0.85);
+    background: #e0f2fe;
+    box-shadow: 0 0 7px rgba(186, 230, 253, 0.95);
+    animation: starTwinkle 2.6s ease-in-out infinite;
 }
 
 .theme-stars span:nth-child(1) {
-    width: 2.5px;
-    height: 2.5px;
-    top: 7px;
+    width: 3px;
+    height: 3px;
+    top: 6px;
     right: 11px;
+    animation-delay: 0s;
 }
 
 .theme-stars span:nth-child(2) {
-    width: 2px;
-    height: 2px;
-    top: 17px;
-    right: 17px;
-    opacity: 0.75;
+    width: 2.5px;
+    height: 2.5px;
+    top: 15px;
+    right: 21px;
+    animation-delay: 0.9s;
 }
 
 .theme-stars span:nth-child(3) {
-    width: 3px;
-    height: 3px;
+    width: 3.5px;
+    height: 3.5px;
     bottom: 6px;
-    right: 8px;
+    right: 9px;
+    animation-delay: 1.7s;
 }
 
-/* Soft Clouds (Light Mode) */
+@keyframes starTwinkle {
+    0%, 100% { opacity: 0.45; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.25); }
+}
+
+/* Soft Drifting Clouds (Light Mode) */
 .theme-clouds {
     position: absolute;
     inset: 0;
@@ -586,22 +613,41 @@ body.pointer-active .cursor-spotlight {
 .theme-clouds span {
     position: absolute;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 1px 4px rgba(14, 116, 144, 0.16);
+    animation: cloudDrift 4.2s ease-in-out infinite;
+}
+
+.theme-clouds span::after {
+    content: "";
+    position: absolute;
+    width: 60%;
+    height: 120%;
+    top: -45%;
+    left: 20%;
+    border-radius: 50%;
+    background: inherit;
 }
 
 .theme-clouds span:nth-child(1) {
-    width: 14px;
+    width: 15px;
     height: 5px;
-    top: 8px;
-    left: 8px;
+    top: 9px;
+    left: 7px;
 }
 
 .theme-clouds span:nth-child(2) {
-    width: 10px;
+    width: 11px;
     height: 4px;
     bottom: 7px;
-    left: 13px;
-    opacity: 0.8;
+    left: 14px;
+    opacity: 0.88;
+    animation-delay: 1.6s;
+}
+
+@keyframes cloudDrift {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(3px); }
 }
 
 /* Sliding Sun/Moon Thumb */
@@ -627,11 +673,29 @@ body.pointer-active .cursor-spotlight {
         color 0.35s ease;
 }
 
+.theme-thumb::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffffff, #fef9c3);
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+[data-theme="light"] .theme-thumb::before {
+    opacity: 1;
+}
+
 .theme-thumb svg {
     position: absolute;
+    z-index: 1;
     width: 14px;
     height: 14px;
-    transition: transform 0.45s var(--ease-spring), opacity 0.28s ease;
+    transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
 }
 
 .theme-thumb .icon-sun {
@@ -684,20 +748,61 @@ body.pointer-active .cursor-spotlight {
     transform: rotate(90deg) scale(0.45);
 }
 
-/* Liquid Pill Stretch-and-Snap Animation (Fallback & View Transition) */
+/* Live Manual Drag Interpolation */
+.theme-toggle.is-dragging {
+    transition: none;
+    border-color: color-mix(in srgb, rgba(29, 78, 216, 0.36) calc(var(--drag-p, 0) * 100%), rgba(56, 189, 248, 0.32));
+}
+
+.theme-toggle.is-dragging .theme-track::before,
+.theme-toggle.is-dragging .theme-thumb::before,
+.theme-toggle.is-dragging .theme-stars,
+.theme-toggle.is-dragging .theme-clouds,
+.theme-toggle.is-dragging .theme-thumb svg {
+    transition: none;
+}
+
+.theme-toggle.is-dragging .theme-track::before,
+.theme-toggle.is-dragging .theme-thumb::before {
+    opacity: var(--drag-p, 0);
+}
+
+.theme-toggle.is-dragging .theme-thumb {
+    color: color-mix(in srgb, #d97706 calc(var(--drag-p, 0) * 100%), #7dd3fc);
+    border-color: color-mix(in srgb, rgba(245, 158, 11, 0.55) calc(var(--drag-p, 0) * 100%), rgba(56, 189, 248, 0.42));
+}
+
+.theme-toggle.is-dragging .theme-stars {
+    opacity: calc(1 - var(--drag-p, 0));
+    transform: translateX(calc(var(--drag-p, 0) * 8px));
+}
+
+.theme-toggle.is-dragging .theme-clouds {
+    opacity: var(--drag-p, 0);
+    transform: translateX(calc((var(--drag-p, 0) - 1) * 8px));
+}
+
+.theme-toggle.is-dragging .theme-thumb .icon-moon {
+    opacity: calc(1 - var(--drag-p, 0));
+    transform: rotate(calc(var(--drag-p, 0) * 90deg)) scale(calc(1 - var(--drag-p, 0) * 0.55));
+}
+
+.theme-toggle.is-dragging .theme-thumb .icon-sun {
+    opacity: var(--drag-p, 0);
+    transform: rotate(calc((var(--drag-p, 0) - 1) * 90deg)) scale(calc(0.45 + var(--drag-p, 0) * 0.55));
+}
+
+/* Liquid Pill Stretch-and-Glide Animation (Fallback & View Transition) */
 .theme-toggle.is-sliding .theme-thumb {
-    animation: pillThumbStretch 0.52s cubic-bezier(0.32, 1.38, 0.64, 1);
+    animation: pillThumbStretch 0.54s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes pillThumbStretch {
     0% {
         scale: 1 1;
     }
-    28% {
-        scale: 1.36 0.88;
-    }
-    72% {
-        scale: 0.94 1.04;
+    38% {
+        scale: 1.2 0.9;
     }
     100% {
         scale: 1 1;
@@ -721,24 +826,48 @@ body.pointer-active .cursor-spotlight {
 
 ::view-transition-group(theme-pill) {
     z-index: 10000;
-    animation-duration: 0.48s;
+    animation-duration: 0.54s;
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 ::view-transition-group(theme-thumb) {
     z-index: 10001;
-    animation-duration: 0.54s;
-    animation-timing-function: cubic-bezier(0.32, 1.38, 0.64, 1);
+    animation-duration: 0.56s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 ::view-transition-image-pair(theme-thumb) {
-    animation: pillThumbStretch 0.54s cubic-bezier(0.32, 1.38, 0.64, 1);
+    animation: pillThumbStretch 0.56s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-::view-transition-old(theme-thumb),
+::view-transition-old(theme-thumb) {
+    animation: thumbMorphOut 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 ::view-transition-new(theme-thumb) {
-    animation-duration: 0.24s;
-    animation-timing-function: ease;
+    animation: thumbMorphIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes thumbMorphOut {
+    from {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: rotate(90deg) scale(0.55);
+    }
+}
+
+@keyframes thumbMorphIn {
+    from {
+        opacity: 0;
+        transform: rotate(-90deg) scale(0.55);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
 }
 
 html.vt-switching,
