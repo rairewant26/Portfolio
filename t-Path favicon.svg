@@ -1,0 +1,217 @@
+[1mdiff --git a/index.html b/index.html[m
+[1mindex b7cf0dd..a575004 100644[m
+[1m--- a/index.html[m
+[1m+++ b/index.html[m
+[36m@@ -4,8 +4,8 @@[m
+ <head>[m
+     <meta charset="UTF-8">[m
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">[m
+[31m-    <meta name="description" content="Rewant Rai â€” Engineering Student & Aspiring Software Developer. Explore projects in Kotlin, Android, Python, and Web Development.">[m
+[31m-    <title>Rewant Rai â€” Engineering Student & Software Developer</title>[m
+[32m+[m[32m    <meta name="description" content="Rewant Rai  Engineering Student & Aspiring Software Developer. Explore projects in Kotlin, Android, Python, and Web Development.">[m
+[32m+[m[32m    <title>Rewant Rai  Engineering Student & Software Developer</title>[m
+     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='%23060b14' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%2338bdf8'%3ER%3C/text%3E%3C/svg%3E">[m
+ [m
+     <!-- Typography: Syne (Display), Plus Jakarta Sans (Body), JetBrains Mono (Technical Labels) -->[m
+[36m@@ -137,7 +137,7 @@[m
+             </ul>[m
+             <div class="mobile-drawer-footer">[m
+                 <a href="mailto:rairewant26@gmail.com">rairewant26@gmail.com</a>[m
+[31m-                <a href="https://github.com/rairewant26" target="_blank" rel="noopener noreferrer">GitHub â†—</a>[m
+[32m+[m[32m                <a href="https://github.com/rairewant26" target="_blank" rel="noopener noreferrer">GitHub </a>[m
+             </div>[m
+         </div>[m
+     </div>[m
+[36m@@ -149,7 +149,7 @@[m
+                 <div class="hero-content">[m
+                     <div class="status-pill hero-reveal" style="--delay: 0.05s">[m
+                         <span class="status-dot" aria-hidden="true"></span>[m
+[31m-                        <span>B.Tech Engineering Student Â· KIIT University</span>[m
+[32m+[m[32m                        <span>B.Tech Engineering Student · KIIT University</span>[m
+                     </div>[m
+ [m
+                     <p class="hero-eyebrow hero-reveal" style="--delay: 0.12s">Hello, I'm</p>[m
+[36m@@ -229,22 +229,22 @@[m
+         <div class="marquee-band" aria-label="Technologies and focus areas">[m
+             <div class="marquee-track">[m
+                 <div class="marquee-group">[m
+[31m-                    <span>KOTLIN</span><span class="sep">âœ¦</span>[m
+[31m-                    <span>ANDROID STUDIO</span><span class="sep">âœ¦</span>[m
+[31m-                    <span>PYTHON</span><span class="sep">âœ¦</span>[m
+[31m-                    <span>C PROGRAMMING</span><span class="sep">âœ¦</span>[m
+[31m-                    <span>HTML5 &amp; CSS3</span><span class="sep">âœ¦</span>[m
+[31m-                    <span>GIT &amp; GITHUB</span><span class="sep">âœ¦</span>[m
+[31m-                    <span>KIIT UNIVERSITY</span><span class="sep">âœ¦</span>[m
+[32m+[m[32m                    <span>KOTLIN</span><span class="sep"></span>[m
+[32m+[m[32m                    <span>ANDROID STUDIO</span><span class="sep"></span>[m
+[32m+[m[32m                    <span>PYTHON</span><span class="sep"></span>[m
+[32m+[m[32m                    <span>C PROGRAMMING</span><span class="sep"></span>[m
+[32m+[m[32m                    <span>HTML5 &amp; CSS3</span><span class="sep"></span>[m
+[32m+[m[32m                    <span>GIT &amp; GITHUB</span><span class="sep"></span>[m
+[32m+[m[32m                    <span>KIIT UNIVERSITY</span><span class="sep"></span>[m
+                 </div>[m
+                 <div class="marquee-group" aria-hidden="true">[m
+[31m-                    <span>KOTLIN</span><span class="sep">âœ¦</span>[m
+[31m-                    <span>ANDROID STUDIO</span><span class="sep">âœ¦</span>[m
+[31m-                    <span>PYTHON</span><span class="sep">âœ¦</span>[m
+[31m-                    <span>C PROGRAMMING</span><span class="sep">âœ¦</span>[m
+[31m-                    <span>HTML5 &amp; CSS3</span><span class="sep">âœ¦</span>[m
+[31m-                    <span>GIT &amp; GITHUB</span><span class="sep">âœ¦</span>[m
+[31m-                    <span>KIIT UNIVERSITY</span><span class="sep">âœ¦</span>[m
+[32m+[m[32m                    <span>KOTLIN</span><span class="sep"></span>[m
+[32m+[m[32m                    <span>ANDROID STUDIO</span><span class="sep"></span>[m
+[32m+[m[32m                    <span>PYTHON</span><span class="sep"></span>[m
+[32m+[m[32m                    <span>C PROGRAMMING</span><span class="sep"></span>[m
+[32m+[m[32m                    <span>HTML5 &amp; CSS3</span><span class="sep"></span>[m
+[32m+[m[32m                    <span>GIT &amp; GITHUB</span><span class="sep"></span>[m
+[32m+[m[32m                    <span>KIIT UNIVERSITY</span><span class="sep"></span>[m
+                 </div>[m
+             </div>[m
+         </div>[m
+[36m@@ -262,7 +262,7 @@[m
+                     <article class="bento-card bento-main spotlight-card reveal-up">[m
+                         <div class="bento-card-header">[m
+                             <span class="mono-pill">PROFILE BRIEF</span>[m
+[31m-                            <span class="mono-muted live-clock-pill" id="istClock">INDIA Â· IST</span>[m
+[32m+[m[32m                            <span class="mono-muted live-clock-pill" id="istClock">INDIA  IST</span>[m
+                         </div>[m
+                         <div class="bento-tags">[m
+                             <span>Problem Solving</span>[m
+[36m@@ -346,7 +346,7 @@[m
+                                         </svg>[m
+                                     </div>[m
+                                     <div class="fitness-info">[m
+[31m-                                        <span class="fitness-live">â— TRACKING</span>[m
+[32m+[m[32m                                        <span class="fitness-live"> TRACKING</span>[m
+                                         <span class="fitness-metric">84%</span>[m
+                                         <span class="fitness-label">Daily Goal</span>[m
+                                     </div>[m
+[36m@@ -373,7 +373,7 @@[m
+ [m
+                             <div class="project-face project-face-back spotlight-card" aria-hidden="true">[m
+                                 <div class="project-back-head">[m
+[31m-                                    <span class="mono-pill">PROJECT 01 Â· MOBILE APP</span>[m
+[32m+[m[32m                                    <span class="mono-pill">PROJECT 01  MOBILE APP</span>[m
+                                     <span class="flip-hint">Flip Over</span>[m
+                                 </div>[m
+                                 <h3>FitPulse</h3>[m
+[36m@@ -409,7 +409,7 @@[m
+                                 <div class="project-visual-compact mock-weather" aria-hidden="true">[m
+                                     <div class="weather-orb"></div>[m
+                                     <div class="weather-info">[m
+[31m-                                        <span class="weather-temp">28Â°C</span>[m
+[32m+[m[32m                                        <span class="weather-temp">28C</span>[m
+                                         <span class="weather-status">Live API Sync</span>[m
+                                     </div>[m
+                                 </div>[m
+[36m@@ -436,7 +436,7 @@[m
+ [m
+                             <div class="project-face project-face-back spotlight-card" aria-hidden="true">[m
+                                 <div class="project-back-head">[m
+[31m-                                    <span class="mono-pill">PROJECT 02 Â· API INTEGRATION</span>[m
+[32m+[m[32m                                    <span class="mono-pill">PROJECT 02  API INTEGRATION</span>[m
+                                     <span class="flip-hint">Flip Over</span>[m
+                                 </div>[m
+                                 <h3>Real-Time Weather App</h3>[m
+[36m@@ -497,7 +497,7 @@[m
+                                     <div class="gatepass-verify-box">[m
+                                         <div class="gatepass-verify-head">[m
+                                             <span class="gatepass-verify-title">2FA PIN</span>[m
+[31m-                                            <span class="gatepass-verify-badge">â— VERIFIED</span>[m
+[32m+[m[32m                                            <span class="gatepass-verify-badge"> VERIFIED</span>[m
+                                         </div>[m
+                                         <div class="gatepass-pin-digits">[m
+                                             <span>4</span><span>8</span><span>2</span><span>9</span><span>1</span><span>6</span>[m
+[36m@@ -530,7 +530,7 @@[m
+ [m
+                             <div class="project-face project-face-back spotlight-card" aria-hidden="true">[m
+                                 <div class="project-back-head">[m
+[31m-                                    <span class="mono-pill">PROJECT 03 Â· AWS HACKATHON @ KIIT</span>[m
+[32m+[m[32m                                    <span class="mono-pill">PROJECT 03  AWS HACKATHON @ KIIT</span>[m
+                                     <span class="flip-hint">Flip Over</span>[m
+                                 </div>[m
+                                 <h3>GatePass 2FA</h3>[m
+[36m@@ -705,10 +705,10 @@[m
+                         </div>[m
+                         <div class="timeline-card spotlight-card">[m
+                             <div class="timeline-head">[m
+[31m-                                <span class="mono-pill accent">2025 â€” PRESENT</span>[m
+[32m+[m[32m                                <span class="mono-pill accent">2025  PRESENT</span>[m
+                                 <span class="timeline-loc">Undergraduate</span>[m
+                             </div>[m
+[31m-                            <h3>Bachelor of Technology â€” KIIT University</h3>[m
+[32m+[m[32m                            <h3>Bachelor of Technology  KIIT University</h3>[m
+                             <p>Engineering Student</p>[m
+                             <p class="timeline-note">Focused on programming fundamentals, software development, and hands-on engineering projects.</p>[m
+                         </div>[m
+[36m@@ -723,7 +723,7 @@[m
+                                 <span class="mono-pill">HIGHER SECONDARY</span>[m
+                                 <span class="timeline-loc">CBSE Board</span>[m
+                             </div>[m
+[31m-                            <h3>Class 12 â€” The Newtown School</h3>[m
+[32m+[m[32m                            <h3>Class 12  The Newtown School</h3>[m
+                             <p>CBSE</p>[m
+                             <p class="timeline-note">Completed senior secondary schooling with a strong foundation in analytical thinking and technology.</p>[m
+                         </div>[m
+[36m@@ -738,7 +738,7 @@[m
+                                 <span class="mono-pill">SECONDARY</span>[m
+                                 <span class="timeline-loc">CBSE Board</span>[m
+                             </div>[m
+[31m-                            <h3>Class 10 â€” The Newtown School</h3>[m
+[32m+[m[32m                            <h3>Class 10  The Newtown School</h3>[m
+                             <p>CBSE</p>[m
+                             <p class="timeline-note">Completed secondary schooling with a strong foundation in analytical thinking and core academics.</p>[m
+                         </div>[m
+[36m@@ -778,7 +778,7 @@[m
+                                 <span class="mono-tag">EMAIL</span>[m
+                                 <button type="button" class="mini-copy copy-btn" data-copy="rairewant26@gmail.com" data-label="Email" aria-label="Copy email address">Copy</button>[m
+                             </div>[m
+[31m-                            <a href="mailto:rairewant26@gmail.com" class="contact-value">rairewant26@gmail.com â†—</a>[m
+[32m+[m[32m                            <a href="mailto:rairewant26@gmail.com" class="contact-value">rairewant26@gmail.com </a>[m
+                         </div>[m
+ [m
+                         <div class="contact-item">[m
+[36m@@ -786,21 +786,21 @@[m
+                                 <span class="mono-tag">PHONE</span>[m
+                                 <button type="button" class="mini-copy copy-btn" data-copy="9831239350" data-label="Phone" aria-label="Copy phone number">Copy</button>[m
+                             </div>[m
+[31m-                            <a href="tel:+919831239350" class="contact-value">9831239350 â†—</a>[m
+[32m+[m[32m                            <a href="tel:+919831239350" class="contact-value">9831239350 </a>[m
+                         </div>[m
+ [m
+                         <div class="contact-item">[m
+                             <div class="contact-item-meta">[m
+                                 <span class="mono-tag">LINKEDIN</span>[m
+                             </div>[m
+[31m-                            <a href="https://www.linkedin.com/in/rewant-rai-76204935a/" target="_blank" rel="noopener noreferrer" class="contact-value">Rewant Rai â†—</a>[m
+[32m+[m[32m                            <a href="https://www.linkedin.com/in/rewant-rai-76204935a/" target="_blank" rel="noopener noreferrer" class="contact-value">Rewant Rai </a>[m
+                         </div>[m
+ [m
+                         <div class="contact-item">[m
+                             <div class="contact-item-meta">[m
+                                 <span class="mono-tag">GITHUB</span>[m
+                             </div>[m
+[31m-                            <a href="https://github.com/rairewant26" target="_blank" rel="noopener noreferrer" class="contact-value">@rairewant26 â†—</a>[m
+[32m+[m[32m                            <a href="https://github.com/rairewant26" target="_blank" rel="noopener noreferrer" class="contact-value">@rairewant26 </a>[m
+                         </div>[m
+                     </div>[m
+                 </div>[m
+[36m@@ -811,9 +811,9 @@[m
+     <!-- Footer -->[m
+     <footer class="site-footer">[m
+         <div class="container footer-inner">[m
+[31m-            <p class="footer-copy">Â© 2026 Rewant Rai. All Rights Reserved.</p>[m
+[32m+[m[32m            <p class="footer-copy"> 2026 Rewant Rai. All Rights Reserved.</p>[m
+             <div class="footer-links">[m
+[31m-                <a href="#home">Top â†‘</a>[m
+[32m+[m[32m                <a href="#home">Top </a>[m
+                 <a href="https://github.com/rairewant26" target="_blank" rel="noopener noreferrer">GitHub</a>[m
+                 <a href="https://www.linkedin.com/in/rewant-rai-76204935a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>[m
+             </div>[m
+[36m@@ -836,4 +836,4 @@[m
+     <script src="script.js"></script>[m
+ </body>[m
+ [m
+[31m-</html>[m
+[32m+[m[32m</html>[m
+\ No newline at end of file[m
