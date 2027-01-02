@@ -48,4 +48,3 @@ jobs:
           test -f style.css
           test -f script.js
           echo "All required portfolio files are present."
-
